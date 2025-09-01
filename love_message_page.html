@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>رسالة حب</title>
+  <style>
+    body {
+      font-family: "Tahoma", sans-serif;
+      text-align: center;
+      margin-top: 50px;
+      background: linear-gradient(to bottom, #ffe6e6, #ffcccc);
+      overflow: hidden;
+    }
+    #message {
+      display: none;
+      font-size: 22px;
+      color: #b30059;
+      margin: 20px auto;
+      width: 70%;
+      line-height: 1.8;
+      opacity: 0;
+      transition: opacity 2s ease-in-out;
+      background: #fff0f5;
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    }
+    button {
+      padding: 12px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 12px;
+      background-color: #ff4d79;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background-color: #e6005c;
+    }
+    .heart {
+      position: fixed;
+      color: red;
+      font-size: 24px;
+      animation: fall 5s linear infinite;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-10%); opacity: 1; }
+      100% { transform: translateY(110vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <h1>💌 رسالة خاصة لك</h1>
+  <button onclick="showMessage()">اضغط هنا</button>
+
+  <p id="message">
+    أحبك بكل تفاصيلك، بكل لحظة تجمعنا، بكل كلمة تخرج من قلبك وتصل إلى قلبي.  
+    أحبك لأنك الروح التي تسكنني، والنبض الذي يحييني، والابتسامة التي تضيء أيامي.  
+    أحبك لأنك أجمل صدفة قابلتها، وأجمل قصة عشتها، وأغلى إنسان امتلكت قلبي.  
+    معك تعلمت أن الحب ليس مجرد كلمات، بل حياة كاملة تُبنى على العطف، الأمان، والاهتمام.  
+    أنت نعمة في حياتي، وأمنيتي أن أبقى معك دائماً، مهما تغيرت الظروف، ومهما طال العمر ❤️
+  </p>
+
+  <audio id="music" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+
+  <script>
+    function showMessage() {
+      let msg = document.getElementById("message");
+      msg.style.display = "block";
+      setTimeout(() => {
+        msg.style.opacity = "1";
+      }, 100);
+
+      document.getElementById("music").play();
+
+      setInterval(createHeart, 500);
+    }
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerText = "💖";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 20 + 20 + "px";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 5000);
+    }
+  </script>
+</body>
+</html>
